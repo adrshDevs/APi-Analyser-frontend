@@ -15,7 +15,10 @@ export default function Dashboard({ data, onBack }) {
     const fetchBenchmark = async () => {
       setIsBenchmarking(true);
       try {
-        const response = await fetch('http://localhost:8000/api/benchmark', {
+        // Grab the dynamic URL from Vercel, falling back to localhost for local testing
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+        
+        const response = await fetch(`${API_URL}/api/benchmark`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: data.url, requests: 20 })
